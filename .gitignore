@@ -53,3 +53,28 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# CMake
+/build/
+/cmake-build-*/
+CMakeCache.txt
+compile_commands.json
+
+# IDE
+.vscode/
+.idea/
+
+# Debugging
+core
+core.*
+
+# USB captures and local data
+/captures/
+/local-data/
+*.pcap
+*.pcapng
+
+# Keys and credentials
+*.key
+*.pem
+*.p12
