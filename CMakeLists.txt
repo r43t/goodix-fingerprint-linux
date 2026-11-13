@@ -1,4 +1,3 @@
-
 cmake_minimum_required(VERSION 3.16)
 
 project(goodix_fingerprint_linux
@@ -29,6 +28,15 @@ add_executable(goodix_probe
 )
 
 target_link_libraries(goodix_probe PRIVATE
+    PkgConfig::LIBUSB
+)
+
+# USB descriptor inspection utility.
+add_executable(goodix_descriptors
+    tools/goodix_descriptors.c
+)
+
+target_link_libraries(goodix_descriptors PRIVATE
     PkgConfig::LIBUSB
 )
 
