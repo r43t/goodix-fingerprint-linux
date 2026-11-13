@@ -40,5 +40,27 @@ target_link_libraries(goodix_descriptors PRIVATE
     PkgConfig::LIBUSB
 )
 
+# Reusable USB communication library.
+add_library(goodix_usb STATIC
+    src/usb.c
+)
+
+target_include_directories(goodix_usb PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+target_link_libraries(goodix_usb PUBLIC
+    PkgConfig::LIBUSB
+)
+
+# USB connection test utility.
+add_executable(goodix_connection
+    tools/goodix_connection.c
+)
+
+target_link_libraries(goodix_connection PRIVATE
+    goodix_usb
+)
+
 # Reserve support for future automated tests.
 enable_testing()
